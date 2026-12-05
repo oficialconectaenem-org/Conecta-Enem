@@ -17,8 +17,26 @@ const props = defineProps({
 const emit = defineEmits([
   'select-annotation',
   'remove-annotation',
-  'edit-annotation'
+  'edit-annotation',
+  'add-annotation'
 ])
+
+const showNewComment = ref(false)
+const newCommentText = ref('')
+
+function submitNewComment() {
+  const text = newCommentText.value.trim()
+  if (!text) return
+  emit('add-annotation', {
+    id: 'ann_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+    type: 'COMMENT',
+    color: '#7c3aed',
+    content: text,
+    category: 'OTHER'
+  })
+  newCommentText.value = ''
+  showNewComment.value = false
+}
 
 const categoryLabels = {
   GRAMMAR: { label: 'Gramática', color: 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-400 border-red-200 dark:border-red-900/60' },
@@ -54,9 +72,49 @@ const comments = computed(() => {
           Correções & Comentários
         </h3>
       </div>
-      <span class="text-xs font-black text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-900/50 px-2 py-0.5 rounded-full">
-        {{ comments.length }}
-      </span>
+      <div class="flex items-center gap-2">
+        <button
+          v-if="!readOnly"
+          type="button"
+          @click="showNewComment = !showNewComment"
+          class="inline-flex items-center gap-1 rounded-lg bg-purple-600 hover:bg-purple-700 px-2.5 py-1 text-[11px] font-bold text-white transition cursor-pointer"
+        >
+          <span class="material-symbols-rounded text-sm">add_comment</span>
+          <span>Comentar</span>
+        </button>
+        <span class="text-xs font-black text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-900/50 px-2 py-0.5 rounded-full">
+          {{ comments.length }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Caixa rápida para novo comentário -->
+    <div v-if="showNewComment && !readOnly" class="border-b border-slate-100 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/60 p-3 space-y-2">
+      <textarea
+        v-model="newCommentText"
+        rows="2"
+        placeholder="Escreva um comentário geral ou orientação para o aluno..."
+        class="w-full rounded-xl border border-slate-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 py-2 text-xs text-slate-900 dark:text-zinc-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none"
+        @keydown.enter.exact.prevent="submitNewComment"
+        @keydown.esc.prevent="showNewComment = false"
+      />
+      <div class="flex items-center justify-end gap-1.5">
+        <button
+          type="button"
+          @click="showNewComment = false"
+          class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500 hover:bg-slate-200/70 dark:text-zinc-400 dark:hover:bg-zinc-800 transition cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          :disabled="!newCommentText.trim()"
+          @click="submitNewComment"
+          class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-[11px] font-bold text-white disabled:opacity-40 transition cursor-pointer"
+        >
+          Enviar
+        </button>
+      </div>
     </div>
 
     <!-- Lista de Comentários e Correções -->

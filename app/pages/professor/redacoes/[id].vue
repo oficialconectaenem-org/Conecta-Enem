@@ -612,6 +612,7 @@ onBeforeUnmount(() => {
                 :selected-annotation-id="selectedAnnotation?.id"
                 @select-annotation="handleSelectAnnotation"
                 @remove-annotation="handleRemoveAnnotation"
+                @add-annotation="handleAddAnnotation"
               />
             </aside>
           </div>
@@ -695,6 +696,7 @@ onBeforeUnmount(() => {
                 :selected-annotation-id="selectedAnnotation?.id"
                 @select-annotation="handleSelectAnnotation"
                 @remove-annotation="handleRemoveAnnotation"
+                @add-annotation="handleAddAnnotation"
               />
             </div>
           </div>
