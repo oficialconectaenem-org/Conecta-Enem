@@ -53,15 +53,15 @@ const emit = defineEmits([
 ])
 
 const tools = [
-  { id: 'select', label: 'Cursor Normal / Seleção', icon: 'near_me' },
-  { id: 'correct', label: '✍️ Riscar & Escrever em Cima', icon: 'spellcheck', badge: 'PRO' },
-  { id: 'text', label: '📝 Escrever Texto na Folha', icon: 'edit_note' },
-  { id: 'pen', label: 'Caneta Livre', icon: 'edit' },
-  { id: 'highlighter', label: 'Marca-texto', icon: 'ink_highlighter' },
-  { id: 'strike', label: 'Riscar / Tachar', icon: 'strikethrough_s' },
-  { id: 'underline', label: 'Sublinhar', icon: 'format_underlined' },
-  { id: 'comment', label: 'Comentário Marginal', icon: 'add_comment' },
-  { id: 'eraser', label: 'Borracha', icon: 'ink_eraser' }
+  { id: 'select', label: 'Cursor Normal / Seleção', shortLabel: 'Mover', icon: 'near_me' },
+  { id: 'correct', label: 'Riscar & Escrever em Cima', shortLabel: 'Riscar & Escrever', icon: 'spellcheck', badge: 'PRO' },
+  { id: 'text', label: 'Escrever Texto na Folha', shortLabel: 'Texto', icon: 'edit_note' },
+  { id: 'pen', label: 'Caneta Livre', shortLabel: 'Caneta', icon: 'edit' },
+  { id: 'highlighter', label: 'Marca-texto', shortLabel: 'Grifar', icon: 'ink_highlighter' },
+  { id: 'strike', label: 'Riscar / Tachar', shortLabel: 'Riscar', icon: 'strikethrough_s' },
+  { id: 'underline', label: 'Sublinhar', shortLabel: 'Sublinhar', icon: 'format_underlined' },
+  { id: 'comment', label: 'Comentário Marginal', shortLabel: 'Comentar', icon: 'add_comment' },
+  { id: 'eraser', label: 'Borracha', shortLabel: 'Borracha', icon: 'ink_eraser' }
 ]
 
 const colors = [
@@ -103,8 +103,7 @@ const strokeWidths = [
           ]"
         >
           <span class="material-symbols-rounded text-[18px] sm:text-[20px]">{{ tool.icon }}</span>
-          <span v-if="tool.id === 'correct'" class="text-[11px] font-black hidden xl:inline">Riscar & Escrever</span>
-          <span v-else-if="tool.id === 'text'" class="text-[11px] font-bold hidden 2xl:inline">Texto</span>
+          <span class="text-[11px] font-bold hidden lg:inline">{{ tool.shortLabel }}</span>
           <span v-if="tool.badge && activeTool !== tool.id" class="text-[9px] font-black bg-purple-600 text-white px-1 rounded-full hidden sm:inline">{{ tool.badge }}</span>
         </button>
       </div>

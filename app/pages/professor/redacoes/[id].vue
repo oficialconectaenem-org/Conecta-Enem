@@ -381,8 +381,8 @@ onBeforeUnmount(() => {
             :class="viewLayoutMode === 'document' ? 'bg-white dark:bg-zinc-700 text-purple-700 dark:text-purple-300 shadow-2xs font-black' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'"
             title="Focar apenas na leitura e marcação da foto"
           >
-            <span class="material-symbols-rounded text-sm">photo_camera</span>
-            <span>Apenas Foto</span>
+            <span class="material-symbols-rounded text-sm">edit_document</span>
+            <span>Correção na Folha</span>
           </button>
 
           <button
@@ -393,7 +393,7 @@ onBeforeUnmount(() => {
             title="Focar na atribuição das 5 notas e justificativas"
           >
             <span class="material-symbols-rounded text-sm">rubric</span>
-            <span>Apenas Notas</span>
+            <span>Notas (C1–C5)</span>
           </button>
         </div>
 
