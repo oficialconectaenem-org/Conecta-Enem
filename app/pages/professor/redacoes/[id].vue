@@ -461,7 +461,7 @@ onBeforeUnmount(() => {
             @zoom-reset="handleZoomReset"
           />
 
-          <div class="flex-1 min-h-0 overflow-y-auto overflow-x-auto p-3 sm:p-5">
+          <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden p-3 sm:p-5">
             <div
               class="transition-transform duration-150 origin-top flex justify-center w-full min-h-full pb-20"
               :style="{ transform: `scale(${zoom / 100})` }"

@@ -82,7 +82,7 @@ const strokeWidths = [
 <template>
   <div class="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 sm:px-4 py-2 shadow-2xs overflow-x-auto transition-colors duration-200">
     <!-- Bloco Esquerdo: Ferramentas de Desenho e Anotação (Professor) -->
-    <div v-if="!readOnly" class="flex items-center gap-1.5 shrink-0 py-0.5">
+    <div v-if="!readOnly" class="flex flex-wrap items-center gap-1.5 py-0.5">
       <!-- Grupo de Ferramentas Principais -->
       <div class="flex items-center bg-slate-100 dark:bg-zinc-800/80 p-1 rounded-2xl border border-slate-200 dark:border-zinc-700/60 gap-0.5">
         <button
