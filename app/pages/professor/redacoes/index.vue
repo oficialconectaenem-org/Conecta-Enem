@@ -104,12 +104,17 @@ watch([selectedStatus, selectedClassroom], () => {
   loadEssays()
 })
 
+const route = useRoute()
+
 onMounted(() => {
-  const route = useRoute()
   if (route.query.status) {
     selectedStatus.value = String(route.query.status)
   }
   loadEssays()
+})
+
+onBeforeUnmount(() => {
+  clearTimeout(searchTimer)
 })
 </script>
 

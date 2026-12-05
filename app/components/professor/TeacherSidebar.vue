@@ -203,17 +203,6 @@ async function handleLogout() {
       </button>
     </div>
   </aside>
-
-  <!-- MOBILE OVERLAY -->
-  <Transition name="teacher-overlay">
-    <button
-      v-if="mobileOpen"
-      type="button"
-      class="fixed inset-0 z-40 bg-slate-900/40 dark:bg-black/60 backdrop-blur-xs lg:hidden border-0"
-      aria-label="Fechar menu"
-      @click="emit('close-mobile')"
-    ></button>
-  </Transition>
 </template>
 
 <style scoped>

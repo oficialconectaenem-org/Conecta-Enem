@@ -298,7 +298,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="h-screen flex flex-col bg-slate-100 dark:bg-zinc-950 overflow-hidden font-sans transition-colors duration-200">
+  <div class="h-[calc(100vh-72px)] -m-4 sm:-m-7 flex flex-col bg-slate-100 dark:bg-zinc-950 overflow-hidden font-sans transition-colors duration-200">
     <!-- Toast Feedback -->
     <Transition name="fade">
       <div
@@ -314,7 +314,7 @@ onBeforeUnmount(() => {
     </Transition>
 
     <!-- TOPBAR PRINCIPAL DO ESTÚDIO -->
-    <header class="h-14 shrink-0 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 px-3 sm:px-6 flex items-center justify-between z-40 transition-colors duration-200">
+    <header class="min-h-14 h-auto py-2 sm:py-0 sm:h-14 shrink-0 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 px-3 sm:px-6 flex flex-wrap items-center justify-between gap-2 z-40 transition-colors duration-200">
       <!-- Lado Esquerdo: Voltar & Aluno -->
       <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <NuxtLink
@@ -621,7 +621,7 @@ onBeforeUnmount(() => {
         <button
           type="button"
           @click="showCommentsMobileDrawer = true"
-          class="lg:hidden fixed bottom-6 left-6 z-40 flex items-center gap-2 rounded-2xl bg-purple-600 px-4 py-3 text-xs font-black text-white shadow-xl shadow-purple-900/20 active:scale-95 transition"
+          class="lg:hidden fixed bottom-4 left-4 z-30 flex items-center gap-2 rounded-2xl bg-purple-600 px-4 py-3 text-xs font-black text-white shadow-xl shadow-purple-900/20 active:scale-95 transition"
         >
           <span class="material-symbols-rounded text-base">fact_check</span>
           <span>Anotações ({{ annotations.length }})</span>
