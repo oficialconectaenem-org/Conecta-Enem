@@ -1039,6 +1039,18 @@ function getBadgeBgColorClass(color) {
         </button>
       </div>
 
+      <div class="mb-2 flex flex-wrap gap-1">
+        <button
+          v-for="preset in ['Ortografia / acentuação', 'Falta crase', 'Melhorar coesão', 'Aprofundar argumento', 'Detalhar intervenção', 'Excelente repertório!']"
+          :key="preset"
+          type="button"
+          @click="noteText = noteText ? `${noteText.trim()} — ${preset}` : preset"
+          class="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-0.5 text-[10px] font-semibold text-slate-300 transition hover:border-purple-500 hover:text-white cursor-pointer"
+        >
+          + {{ preset }}
+        </button>
+      </div>
+
       <textarea
         ref="noteInputRef"
         v-model="noteText"
