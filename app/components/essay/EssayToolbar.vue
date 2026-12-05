@@ -103,7 +103,7 @@ const strokeWidths = [
           ]"
         >
           <span class="material-symbols-rounded text-[18px] sm:text-[20px]">{{ tool.icon }}</span>
-          <span class="text-[11px] font-bold hidden lg:inline">{{ tool.shortLabel }}</span>
+          <span class="text-[11px] font-bold hidden lg:inline whitespace-nowrap">{{ tool.shortLabel }}</span>
           <span v-if="tool.badge && activeTool !== tool.id" class="text-[9px] font-black bg-purple-600 text-white px-1 rounded-full hidden sm:inline">{{ tool.badge }}</span>
         </button>
       </div>

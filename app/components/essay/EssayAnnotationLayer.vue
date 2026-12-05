@@ -232,7 +232,9 @@ function handlePointerUp(e) {
     const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y)
 
     if (dist > 0.01) {
-      openStrikePopover(p1, p2)
+      // Nivela o traço se for quase horizontal para ficar um risco reto limpo
+      const snappedP2 = Math.abs(p2.y - p1.y) < 0.025 ? { x: p2.x, y: p1.y } : p2
+      openStrikePopover(p1, snappedP2)
     }
     currentStroke.value = []
     startPoint.value = null
@@ -945,10 +947,11 @@ function getBadgeBgColorClass(color) {
     <!-- POPOVER FLUTUANTE 1: RISCAR & ESCREVER CORREÇÃO EM CIMA -->
     <div
       v-if="pendingStrike && !readOnly"
-      class="strike-popover absolute z-50 -translate-x-1/2 -translate-y-[120%] bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
+      class="strike-popover absolute z-50 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
+      :class="Math.min(pendingStrike.points[0].y, pendingStrike.points[1].y) < 0.38 ? 'translate-y-3' : '-translate-y-[120%]'"
       :style="{
-        left: `${Math.max(0.18, Math.min(0.82, (pendingStrike.points[0].x + pendingStrike.points[1].x) / 2)) * 100}%`,
-        top: `${Math.max(0.08, Math.min(pendingStrike.points[0].y, pendingStrike.points[1].y)) * 100}%`
+        left: `${Math.max(0.2, Math.min(0.8, (pendingStrike.points[0].x + pendingStrike.points[1].x) / 2)) * 100}%`,
+        top: `${Math.max(0.06, Math.min(0.92, Math.min(pendingStrike.points[0].y, pendingStrike.points[1].y))) * 100}%`
       }"
     >
       <div class="flex items-center justify-between mb-2">
