@@ -874,29 +874,31 @@ function getBadgeBgColorClass(color) {
         <!-- 1. BADGE DE RISCAR E ESCREVER EM CIMA (STRIKE com content) -->
         <div
           v-if="ann.type === 'STRIKE' && ann.content"
-          class="absolute -translate-x-1/2 translate-y-1.5 z-20 pointer-events-auto transition-transform duration-150"
+          class="absolute -translate-y-1/2 translate-x-1 z-20 pointer-events-auto transition-transform duration-150"
           :style="{
             left: `${getAnnotationBadgePos(ann).x * 100}%`,
             top: `${getAnnotationBadgePos(ann).y * 100}%`
           }"
         >
           <div
-            class="group inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-white font-sans text-[10px] font-bold shadow-md border select-none transition-all duration-150 cursor-pointer max-w-[220px]"
+            class="group relative inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-white font-sans text-[10px] font-bold shadow-sm border select-none transition-all duration-150 cursor-pointer"
             :class="[
-              selectedAnnotationId === ann.id ? 'ring-2 ring-purple-400 scale-105 shadow-purple-900/30' : 'hover:scale-105',
+              selectedAnnotationId === ann.id ? 'ring-2 ring-purple-400 scale-110' : 'hover:scale-105',
               getBadgeBgColorClass(ann.color)
             ]"
-            :title="readOnly ? 'Sugestão do professor' : 'Clique para selecionar ou use a borracha para apagar'"
+            :title="ann.content"
             @click="handleAnnotationClick(ann, $event)"
           >
-            <span class="text-[11px] text-white/90">✍️</span>
-            <span class="font-bold tracking-tight truncate">{{ ann.content }}</span>
+            <span class="text-[10px] leading-none">✍️</span>
+            <span class="pointer-events-none absolute left-1/2 bottom-full mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-semibold text-white opacity-0 shadow-lg transition-opacity group-hover:opacity-100 z-30">
+              {{ ann.content }}
+            </span>
             <button
               v-if="!readOnly"
               type="button"
               title="Remover anotação"
               @click.stop="emit('remove-annotation', ann.id)"
-              class="opacity-70 hover:opacity-100 hover:bg-black/20 rounded-full h-4 w-4 flex items-center justify-center text-xs ml-0.5 transition"
+              class="opacity-75 hover:opacity-100 hover:bg-black/20 rounded-full h-3.5 w-3.5 flex items-center justify-center text-[10px] leading-none transition"
             >
               ×
             </button>
