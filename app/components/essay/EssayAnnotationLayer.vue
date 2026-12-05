@@ -872,14 +872,14 @@ function getBadgeBgColorClass(color) {
         <!-- 1. BADGE DE RISCAR E ESCREVER EM CIMA (STRIKE com content) -->
         <div
           v-if="ann.type === 'STRIKE' && ann.content"
-          class="absolute -translate-x-1/2 -translate-y-[115%] z-20 pointer-events-auto transition-transform duration-150"
+          class="absolute -translate-x-1/2 translate-y-1.5 z-20 pointer-events-auto transition-transform duration-150"
           :style="{
             left: `${getAnnotationBadgePos(ann).x * 100}%`,
             top: `${getAnnotationBadgePos(ann).y * 100}%`
           }"
         >
           <div
-            class="group inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-white font-sans text-xs font-black shadow-lg border select-none transition-all duration-150 cursor-pointer"
+            class="group inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-white font-sans text-[10px] font-bold shadow-md border select-none transition-all duration-150 cursor-pointer max-w-[220px]"
             :class="[
               selectedAnnotationId === ann.id ? 'ring-2 ring-purple-400 scale-105 shadow-purple-900/30' : 'hover:scale-105',
               getBadgeBgColorClass(ann.color)
@@ -888,7 +888,7 @@ function getBadgeBgColorClass(color) {
             @click="handleAnnotationClick(ann, $event)"
           >
             <span class="text-[11px] text-white/90">✍️</span>
-            <span class="font-bold tracking-tight">{{ ann.content }}</span>
+            <span class="font-bold tracking-tight truncate">{{ ann.content }}</span>
             <button
               v-if="!readOnly"
               type="button"
