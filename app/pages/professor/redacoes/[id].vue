@@ -38,7 +38,7 @@ const selectedAnnotation = ref(null)
 // Modos de Layout
 // Desktop: 'split' (Lado a Lado: Foto à esquerda, Notas à direita), 'document' (Apenas Foto/Folha), 'rubric' (Apenas Notas)
 // Mobile: 'document' ou 'rubric'
-const viewLayoutMode = ref('split')
+const viewLayoutMode = ref('document')
 const showCommentsMobileDrawer = ref(false)
 const showCommentModal = ref(false)
 const pendingCommentData = ref(null)
