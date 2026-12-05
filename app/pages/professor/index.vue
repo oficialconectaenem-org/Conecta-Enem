@@ -56,6 +56,10 @@ async function loadData() {
       if (dashRes.value?.recentStudents) recentStudents.value = dashRes.value.recentStudents
       if (dashRes.value?.stats) dashboardStats.value = dashRes.value.stats
     }
+
+    if (classroomsRes.status === 'rejected' || dashRes.status === 'rejected') {
+      showToast('Algumas informações não puderam ser carregadas.', 'error')
+    }
   } catch (err) {
     showToast('Não foi possível carregar as informações.', 'error')
   } finally {

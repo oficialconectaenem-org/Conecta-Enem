@@ -236,8 +236,36 @@ onMounted(() => {
           </button>
         </div>
 
-        <!-- Tabela de Alunos -->
-        <div v-else class="overflow-x-auto">
+        <!-- Lista Mobile de Alunos -->
+        <div v-else class="divide-y divide-slate-100 dark:divide-zinc-800 md:hidden">
+          <div
+            v-for="member in classroom.members"
+            :key="member.id"
+            class="flex items-center justify-between gap-3 p-4"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-100 font-black text-purple-700 text-xs dark:bg-purple-950/70 dark:text-purple-300">
+                {{ (member.student?.name || 'A').slice(0, 2).toUpperCase() }}
+              </div>
+              <div class="min-w-0">
+                <p class="truncate font-bold text-slate-900 text-sm dark:text-zinc-100">{{ member.student?.name }}</p>
+                <p class="truncate text-xs text-slate-500 dark:text-zinc-400">{{ member.student?.email }}</p>
+                <p class="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">Entrada: {{ formatDate(member.joinedAt) }}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              :disabled="removingStudentId === member.student?.id"
+              @click="handleRemoveStudent(member.student)"
+              class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50 text-[11px] font-bold transition disabled:opacity-50 dark:border-red-900/60 dark:text-red-400 dark:hover:bg-red-950/30"
+            >
+              <span class="material-symbols-rounded text-sm">person_remove</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabela Desktop de Alunos -->
+        <div v-if="classroom.members && classroom.members.length > 0" class="hidden md:block overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider border-b border-slate-100 dark:bg-zinc-800/60 dark:text-zinc-400 dark:border-zinc-800">
               <tr>
@@ -286,6 +314,21 @@ onMounted(() => {
         </div>
       </div>
     </template>
+
+    <!-- Estado de Erro / Turma não encontrada -->
+    <div v-else class="rounded-3xl border border-slate-200 bg-white p-10 text-center dark:border-zinc-800 dark:bg-zinc-900">
+      <span class="material-symbols-rounded text-4xl text-slate-400 dark:text-zinc-500">error_outline</span>
+      <h2 class="mt-3 text-base font-bold text-slate-900 dark:text-zinc-100">Não foi possível carregar a turma</h2>
+      <p class="mt-1 text-xs text-slate-500 dark:text-zinc-400">Verifique sua conexão ou se a turma ainda existe.</p>
+      <button
+        type="button"
+        @click="loadData"
+        class="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-purple-600 px-4 py-2 text-xs font-bold text-white hover:bg-purple-700 transition cursor-pointer"
+      >
+        <span class="material-symbols-rounded text-sm">refresh</span>
+        <span>Tentar novamente</span>
+      </button>
+    </div>
   </div>
 </template>
 

@@ -29,6 +29,10 @@ async function loadAnalytics() {
       essays.value = essaysRes.value.essays
       classrooms.value = essaysRes.value.classrooms || []
     }
+
+    if (dashRes.status === 'rejected' && essaysRes.status === 'rejected') {
+      console.error('Erro ao carregar relatórios:', dashRes.reason || essaysRes.reason)
+    }
   } catch (err) {
     console.error('Erro ao carregar relatórios:', err)
   } finally {
