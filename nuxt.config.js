@@ -36,7 +36,11 @@ export default defineNuxtConfig({
 
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'pt-BR'
+      },
       meta: [
+        { name: 'google', content: 'notranslate' },
         { name: 'theme-color', content: '#7c3aed' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
