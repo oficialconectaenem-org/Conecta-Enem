@@ -37,7 +37,9 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        lang: 'pt-BR'
+        lang: 'pt-BR',
+        translate: 'no',
+        class: 'notranslate'
       },
       meta: [
         { name: 'google', content: 'notranslate' },
