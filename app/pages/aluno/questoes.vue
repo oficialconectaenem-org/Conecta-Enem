@@ -877,7 +877,7 @@ onMounted(() => {
           </div>
 
           <!-- GRADE -->
-          <div class="mt-4 grid grid-cols-5 gap-2 max-h-[360px] overflow-y-auto pr-1">
+          <div class="mt-4 grid grid-cols-5 gap-2 max-h-[360px] overflow-y-auto p-1.5">
             <button
               v-for="(q, idx) in filteredQuestions"
               :key="q.id"
