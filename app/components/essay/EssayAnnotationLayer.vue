@@ -947,6 +947,9 @@ function getBadgeBgColorClass(color) {
     <!-- POPOVER FLUTUANTE 1: RISCAR & ESCREVER CORREÇÃO EM CIMA -->
     <div
       v-if="pendingStrike && !readOnly"
+      @pointerdown.stop
+      @pointerup.stop
+      @click.stop
       class="strike-popover absolute z-50 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
       :class="Math.min(pendingStrike.points[0].y, pendingStrike.points[1].y) < 0.38 ? 'translate-y-3' : '-translate-y-[120%]'"
       :style="{
@@ -1022,6 +1025,9 @@ function getBadgeBgColorClass(color) {
     <!-- POPOVER FLUTUANTE 2: ESCREVER NOTA NA FOLHA (TEXT TOOL) -->
     <div
       v-if="pendingNote && !readOnly"
+      @pointerdown.stop
+      @pointerup.stop
+      @click.stop
       class="note-popover absolute z-50 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 max-h-[75vh] overflow-y-auto backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
       :class="pendingNote.y < 0.42 ? 'translate-y-3' : '-translate-y-full -mt-2'"
       :style="{
