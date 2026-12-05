@@ -55,7 +55,6 @@ const emit = defineEmits([
 const tools = [
   { id: 'select', label: 'Cursor Normal / Seleção', shortLabel: 'Mover', icon: 'near_me' },
   { id: 'correct', label: 'Riscar & Escrever em Cima', shortLabel: 'Riscar & Escrever', icon: 'spellcheck', badge: 'PRO' },
-  { id: 'text', label: 'Escrever Texto na Folha', shortLabel: 'Texto', icon: 'edit_note' },
   { id: 'pen', label: 'Caneta Livre', shortLabel: 'Caneta', icon: 'edit' },
   { id: 'highlighter', label: 'Marca-texto', shortLabel: 'Grifar', icon: 'ink_highlighter' },
   { id: 'strike', label: 'Riscar / Tachar', shortLabel: 'Riscar', icon: 'strikethrough_s' },
