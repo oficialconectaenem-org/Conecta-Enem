@@ -1019,10 +1019,11 @@ function getBadgeBgColorClass(color) {
     <!-- POPOVER FLUTUANTE 2: ESCREVER NOTA NA FOLHA (TEXT TOOL) -->
     <div
       v-if="pendingNote && !readOnly"
-      class="note-popover absolute z-50 -translate-x-1/2 -translate-y-full -mt-2 bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
+      class="note-popover absolute z-50 -translate-x-1/2 bg-slate-900/95 dark:bg-zinc-900/95 text-white p-3.5 rounded-2xl shadow-2xl border border-slate-700 dark:border-zinc-700 w-72 sm:w-80 max-h-[75vh] overflow-y-auto backdrop-blur-md animate-in fade-in zoom-in-95 pointer-events-auto"
+      :class="pendingNote.y < 0.42 ? 'translate-y-3' : '-translate-y-full -mt-2'"
       :style="{
-        left: `${Math.max(0.18, Math.min(0.82, pendingNote.x)) * 100}%`,
-        top: `${Math.max(0.08, pendingNote.y) * 100}%`
+        left: `${Math.max(0.2, Math.min(0.8, pendingNote.x)) * 100}%`,
+        top: `${Math.max(0.06, Math.min(0.92, pendingNote.y)) * 100}%`
       }"
     >
       <div class="flex items-center justify-between mb-2">
@@ -1057,6 +1058,7 @@ function getBadgeBgColorClass(color) {
         rows="2"
         placeholder="Escreva a anotação ou orientação para o aluno..."
         class="w-full px-3 py-2 rounded-xl bg-slate-800 dark:bg-zinc-800 border border-slate-600 dark:border-zinc-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500 font-sans font-medium resize-none"
+        @keydown.enter.exact.prevent="confirmPendingNote"
         @keydown.ctrl.enter.prevent="confirmPendingNote"
         @keydown.esc.prevent="cancelPendingNote"
       ></textarea>
